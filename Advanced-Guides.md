@@ -71,45 +71,45 @@ You may customize the presentational components inside the folder `src/component
 
 The effort to create a new fragment depends on the type. Is it just a new view type of an existing module? Then you just need to create the dedicated presentational component and can skip the other two steps. Otherwise you need to add a configuration and maybe a new query on the Headless Server, too.
 
-1. Implement Presentational Component
+### 1. Implement Presentational Component
 
-   The presentational component renders the HTML output of a fragment. Extend an existing module by adding a new view type at `src/components/bricks/MODULE_NAME` or add a new module at `src/components/bricks`.
-   Each presentational component receives props which are being derived from the API call to the Headless Server and the `params` prop of the `Fragment` HOC.
+The presentational component renders the HTML output of a fragment. Extend an existing module by adding a new view type at `src/components/bricks/MODULE_NAME` or add a new module at `src/components/bricks`.
+Each presentational component receives props which are being derived from the API call to the Headless Server and the `params` prop of the `Fragment` HOC.
 
-2. Create a new Query on the Headless Server
+### 2. Create a new Query on the Headless Server
 
-   Unless you are creating a new view type of an existing fragment like `Article` or `Teaser` you might need to declare a dedicated [*query on the Headless Server*](https://github.com/CoreMedia/coremedia-headless-server/wiki/Queries) to be accessed via the REST API.
+Unless you are creating a new view type of an existing fragment like `Article` or `Teaser` you might need to declare a dedicated [*query on the Headless Server*](https://github.com/CoreMedia/coremedia-headless-server/wiki/Queries) to be accessed via the REST API.
 
-3. Add Configuration
+### 3. Add Configuration
 
-   For any new module you need to declare the matching configuration of the new fragment in the file `src/containers/Fragment/config.js`. All view types of a fragment share one configuration. So, if you just add a new view type, you don´t need to extend the configuration.
+For any new module you need to declare the matching configuration of the new fragment in the file `src/containers/Fragment/config.js`. All view types of a fragment share one configuration. So, if you just add a new view type, you don´t need to extend the configuration.
 
-   The properties `queryName` and `viewName` are needed for the dedicated [*REST API call to the Headless Server*](https://github.com/CoreMedia/coremedia-headless-server/wiki/REST-API#accessing-content). The property `module` links to the module of the fragment´s dedicated presentational component. The method `createProps` derives the props for the dedicated presentational component from the result of the API call and the `params` prop of the HOC.
+The properties `queryName` and `viewName` are needed for the dedicated [*REST API call to the Headless Server*](https://github.com/CoreMedia/coremedia-headless-server/wiki/REST-API#accessing-content). The property `module` links to the module of the fragment´s dedicated presentational component. The method `createProps` derives the props for the dedicated presentational component from the result of the API call and the `params` prop of the HOC.
 
-	 ```javascript
- import * as Teaser from '../../components/bricks/CMTeasable';
+```javascript
+import * as Teaser from '../../components/bricks/CMTeasable';
 
- /* ... */
+/* ... */
 
- const config = {
-	 teaser: {
-	   queryName: 'teasables',
-	   viewName: null,
-	   module: Teaser,
-	   createProps: ({ data, params }) => {
-	     const picture = data.picture || {};
-	     return {
-	       url: params.url ? params.url : data.teaserTarget.link,
-	       pictureLink: picture.link,
-	       pictureTitle: picture.title,
-	       pictureAlt: picture.alt,
-	       title: data.teaserTitle,
-	       text: data.teaserText,
-	       params: params,
-	     };
-	   },
-	 },
-	 /* ... */
+const config = {
+  teaser: {
+    queryName: 'teasables',
+    viewName: null,
+    module: Teaser,
+    createProps: ({ data, params }) => {
+      const picture = data.picture || {};
+      return {
+        url: params.url ? params.url : data.teaserTarget.link,
+        pictureLink: picture.link,
+        pictureTitle: picture.title,
+        pictureAlt: picture.alt,
+        title: data.teaserTitle,
+        text: data.teaserText,
+        params: params,
+      };
+    },
+  },
+  /* ... */
 };
 ```
 
