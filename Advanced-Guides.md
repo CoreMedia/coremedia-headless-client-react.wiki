@@ -47,7 +47,7 @@ All functions used for API calls or related purpose are located inside the `src/
 
 The React components of this project are differentiated between [*presentational and container components*](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0).
 The former are located inside the `src/components/` directory. The `basic` folder contains common presentational components used by the specific components inside the `bricks` folder. The latter are components for certain document types which include one or more different view types.
-The `src/container` folder contains an [*error boundary*](https://reactjs.org/blog/2017/07/26/error-handling-in-react-16.html) component as well as the [*higher order component*](https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750) `Fragment`. The latter renders a matching `brick` based on received props.
+The `src/container` folder contains an [*error boundary*](https://reactjs.org/blog/2017/07/26/error-handling-in-react-16.html) component as well as the [*higher order component (HOC)*](https://medium.com/@dan_abramov/mixins-are-dead-long-live-higher-order-components-94a0d2f9e750) `Fragment`. The latter renders a matching `brick` based on received props.
 
 The `l18n` folder contains localized strings.
 
