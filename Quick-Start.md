@@ -9,7 +9,7 @@ Import the sample content from server´s workspace into your CoreMedia repositor
 
 ### Node.js
 
-You´ll need to have [*Node.js*](https://nodejs.org) >= 6 on your machine. This app doesn´t assume a Node.js backend. The Node.js installation is only required for the tooling to develop, test and build the app.
+You´ll need to have [*Node.js*](https://nodejs.org) >= 6 on your machine. This app doesn´t require the Node.js backend. The Node.js installation is only required for the tooling to develop, test and build the app.
 
 ### Yarn
 
@@ -18,6 +18,7 @@ We suggest [*yarn*](https://yarnpkg.com) for dependency management. The CoreMedi
 ## Installation
 
 Install the needed dependencies:
+
 
 ```bash
 yarn install

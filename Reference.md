@@ -6,7 +6,7 @@
 
 ### Overview
 
-The Fragment HOC should be used to render any types of CM-Fragments. It fetches the content from the Headless Server, identifies the needed presentational component and renders it passing all the needed props to the component.
+The Fragment HOC (Higher-Order Component) should be used to render any types of CM-Fragments. It fetches the content from the Headless Server, identifies the needed presentational component and renders it, passing all the needed props to the component.
 
 ### Reference
 
