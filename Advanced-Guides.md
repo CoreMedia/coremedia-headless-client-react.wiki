@@ -61,7 +61,7 @@ The module `src/styles/themes/utils` exports two helper functions for the styled
 
 ### Theming
 
-The presentational components have access to a very basic default theme which includes breakpoints, colors and typography. Feel free to create your own and access it in the styled-components. Unless you don´t change the styled-components inside the `src/components` folder your custom theme should contain at least the properties of the provided default theme in `src/styles/themes/default/index.js`.
+The presentational components have access to a very basic default theme which includes breakpoints and colors. More detailed component theming is done using [*styled-theming*](https://github.com/styled-components/styled-theming), which is declared alongside the relevant components.<br>Feel free to create your own theme and access it in the styled-components. Unless you don´t change the styled-components inside the `src/components` folder your custom theme should contain at least the properties of the provided default theme in `src/styles/themes/default/index.js`.
 
 ### Customizing
 

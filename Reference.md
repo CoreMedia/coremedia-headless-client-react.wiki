@@ -98,7 +98,7 @@ React components of the Hero Teaser may receive the following optional Props:
 | Name         | Type | Description                                                   | Source                    |
 |--------------|------|---------------------------------------------------------------|---------------------------|
 | url          | `string` | URL which the Hero Teaser and possibly the CTA should link to | `params.url` (overriding) or CaaS API (`teaserTarget.link`) |
-| pictureLink  | `string` | URL which the picture should link to                          | CaaS API (`picture.link`) |
+| pictureLink  | `string` | URI of the picture source                          | CaaS API (`picture.link`) |
 | pictureTitle | `string` | `title` attribute of the picture                              | CaaS API (`picture.title`) |
 | pictureAlt   | `string` | `alt` attribute of the picture                                | CaaS API (`picture.alt`) |
 | title        | `string` | Overlay title                                                 | CaaS API (`teaserTitle`) |
@@ -189,7 +189,7 @@ A React component of the type Article may receive the following optional Props:
 
 | Name         | Type | Description                                                   | Source                    |
 |--------------|------|---------------------------------------------------------------|---------------------------|
-| pictureLink  | `string` | URL which the picture should link to                          | CaaS API (`picture.link`) |
+| pictureLink  | `string` | URI of the picture source                          | CaaS API (`picture.link`) |
 | pictureTitle | `string` | `title` attribute of the picture                              | CaaS API (`picture.title`) |
 | pictureAlt   | `string` | `alt` attribute of the picture                                | CaaS API (`picture.alt`) |
 | title        | `string` | Article title                                                 | CaaS API (`title`) |
@@ -234,3 +234,75 @@ Desktop:
 Mobile:
 
 ![Detail Article Mobile](images/article_mobile.png)
+
+***
+
+## Shoppable Video
+
+`src/components/bricks/CMShoppableVideo`
+
+### Overview
+
+Shoppable Videos may include a video, an optional poster image and related products. The latter are displayed in a thumbnail bar below the video and highlighted during playback of the video according to the timeline.
+In the current release they may only be used with view type "Teaser".
+
+### Reference
+
+A React component of the type Shoppable Video may receive the following optional Props:
+
+link: PropTypes.string.isRequired,
+autoplay: PropTypes.bool,
+loop: PropTypes.bool,
+muted: PropTypes.bool,
+controls: PropTypes.bool,
+pictureLink: PropTypes.string,
+pictureTitle: PropTypes.string,
+pictureAlt: PropTypes.string,
+timeLine: PropTypes.object,
+
+
+| Name         | Type | Description                                                   | Source                    |
+|--------------|------|---------------------------------------------------------------|---------------------------|
+| link  | `string` | URI of the video source                          | CaaS API (`link`) |
+| title        | `string` | Shoppable Video title                                                 | CaaS API (`teaserTitle`) |
+| autoplay  | `boolean` | Flag to                           | CaaS API (`link`) |
+| pictureLink  | `string` | URI of the poster image source                          | CaaS API (`picture.link`) |
+| pictureTitle | `string` | `title` attribute of the poster image                              | CaaS API (`picture.title`) |
+| pictureAlt   | `string` | `alt` attribute of the poster image                                | CaaS API (`picture.alt`) |
+| timeLine       | `Object` | Object containing a sequences property which configures the thumbnail bar	| CaaS API (`timeline`) |
+
+### Usage
+
+Via custom HTML element `<cm-fragment>`:
+
+```html
+<cm-fragment data-id="video.shoppable-video" data-show="video" data-view="teaser"></cm-fragment>
+```
+
+Via `Fragment` HOC:
+
+```javascript
+<Fragment
+	id='video.shoppable-video'
+	show='video'
+	view='teaser'
+/>
+```
+
+### View types
+
+#### Teaser
+
+`src/components/bricks/CMShoppableVideo`
+
+Desktop:
+
+![Teaser Shoppable Video Desktop](images/shoppable-video_desktop.png)
+
+![Teaser Shoppable Video Desktop - Product Overview](images/shoppable-video-product-overview_desktop.png)
+
+Mobile:
+
+![Teaser Shoppable Video Mobile](images/shoppable-video_mobile.png)
+
+![Teaser Shoppable Video Mobile - Product Overview](images/shoppable-video-product-overview_mobile.png)
